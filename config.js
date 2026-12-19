@@ -1,0 +1,54 @@
+/*
+  Tudo que muda na página fica aqui. Não precisa mexer nos outros arquivos.
+*/
+window.NANA_CONFIG = {
+  // Link gerado no botão "Get Affiliate Link" do ClickBank (Encrypted HopLink).
+  // Conferido em 18/12/2026 com o texto copiado do painel.
+  // Deixe sem parâmetros: a página acrescenta os da visita (veja PARAM_MAP abaixo).
+  // Se ficar vazio ou inválido, os botões não levam a lugar nenhum
+  // e aparece uma faixa de aviso no pé da página.
+  HOPLINK: "https://c72058dc36k9mmfrjjqm28bxd8.hop.clickbank.net/",
+
+  // TODO: trocar pelo vídeo de verdade (vertical 9:16, mp4 H.264 com AAC).
+  VIDEO_SRC: "assets/vsl.mp4",
+
+  // TODO: trocar pelo poster de verdade (9:16, jpg, perto de 720x1280).
+  VIDEO_POSTER: "assets/poster.jpg",
+
+  // TODO: legenda em inglês no formato .vtt. Deixe "" para não carregar legenda.
+  VIDEO_CAPTIONS: "assets/captions.vtt",
+
+  // Se preencher, o player externo entra no lugar do vídeo local.
+  // Aceita o endereço do iframe (https://...) ou o código de embed inteiro.
+  // Com player externo, os eventos de 25, 50 e 75% não são medidos por esta página.
+  VIDEO_EMBED: "",
+
+  // Se maior que zero, os botões só aparecem depois desse tempo de vídeo assistido.
+  // Com player externo, conta o tempo desde que a página abriu.
+  // Se o vídeo der erro ou o main.js falhar, os botões aparecem mesmo assim.
+  CTA_DELAY_SECONDS: 0,
+
+  // Só números. Vazio = nenhum pixel é carregado.
+  // Pixel da página da Nana, recebido em 18/12/2026. Eventos: PageView ao abrir,
+  // VSL25, VSL50 e VSL75 no vídeo, e InitiateCheckout no clique de um dos botões
+  // (uma vez por sessão; na prática é a saída para a página do produtor, não um checkout).
+  META_PIXEL_ID: "1909643426830781",
+
+  // Parâmetros da página que seguem junto para o destino quando a pessoa clica.
+  // Os que o hoplink já tiver não são alterados.
+  // O produtor pede aff_sub1 em vez de tid para rastreamento, por isso os dois estão na lista.
+  PASS_PARAMS: ["utm_source", "utm_campaign", "utm_content", "tid", "aff_sub1"],
+
+  // Tradução para os nomes de rastreamento do ClickBank: "nome na página": "nome no destino".
+  // traffic_source e traffic_type foram confirmados no link gerado pelo painel.
+  // TODO: campaign, creative, ad e extclid vêm dos rótulos da tela "My Tracking Link"
+  // e ainda não foram confirmados num link gerado.
+  PARAM_MAP: {
+    utm_source: "traffic_source",
+    utm_medium: "traffic_type",
+    utm_campaign: "campaign",
+    utm_content: "creative",
+    utm_term: "ad",
+    fbclid: "extclid"
+  }
+};

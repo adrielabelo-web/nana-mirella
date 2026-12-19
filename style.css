@@ -1,0 +1,27 @@
+/* O que não é crítico para a primeira tela: estados, faixa de rascunho e páginas legais.
+   O layout da página principal está inline no head do index.html. */
+:root{--bg:#170a0f;--cream:#f4ebdd;--soft:#d9ccba;--gold:#e9c46a;--emerald:#0a6b4b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+.cta{transition:background-color .15s ease}
+.cta:hover{background:#0c7d58}
+.cta:active{background:#085a3f}
+.play:hover span{background:rgba(23,10,15,.9)}
+footer a:hover{color:var(--gold)}
+
+.draft-bar{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 12px;background:var(--gold);color:#170a0f;font-size:.8rem;font-weight:600;text-align:center}
+.draft-bar[hidden]{display:none}
+body:has(.draft-bar:not([hidden])){padding-bottom:64px}
+
+/* privacy.html e terms.html */
+.legal{max-width:680px;margin:0 auto;padding:24px 18px 56px}
+.legal h1{margin:0 0 6px;font:600 1.5rem/1.25 Georgia,"Times New Roman",serif;color:var(--gold)}
+.legal h2{margin:28px 0 6px;font-size:1.05rem;color:var(--cream)}
+.legal p,.legal li{color:var(--soft)}
+.legal a{color:var(--cream)}
+.legal .back{display:inline-block;margin-bottom:18px;padding:10px 0}
+.legal .draft-box{margin:14px 0 22px;padding:12px 14px;border:1px dashed var(--gold);border-radius:10px;color:var(--cream);font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}

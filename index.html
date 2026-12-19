@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A message from Nana Mirella</title>
+<meta name="description" content="A short message from Nana Mirella about the soulmate sketch and reading she recommends. For entertainment purposes only.">
+<!-- TODO: tirar o noindex quando deixar de ser rascunho -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#170a0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A message from Nana Mirella">
+<meta property="og:description" content="Watch this short message from Nana Mirella before you go any further.">
+<!-- TODO: endereço provisório do GitHub Pages. Trocar pelo domínio quando ele for ligado. -->
+<meta property="og:url" content="https://adrielabelo-web.github.io/nana-mirella/">
+<meta property="og:image" content="https://adrielabelo-web.github.io/nana-mirella/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cinzel;font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cinzel-latin.woff2) format("woff2")}
+/* reservas medidas contra a Cinzel 600 no título (largura e altura da linha): Georgia no iPhone e no Windows, Times e Noto Serif no resto */
+@font-face{font-family:"Cinzel FB";font-weight:600;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:103.4%;ascent-override:94.8%;descent-override:35.8%;line-gap-override:0%}
+@font-face{font-family:"Cinzel FB2";font-weight:600;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");size-adjust:125.5%;ascent-override:78.1%;descent-override:29.5%;line-gap-override:0%}
+@font-face{font-family:"Cinzel FB3";font-weight:600;src:local("Noto Serif Bold"),local("NotoSerif-Bold");size-adjust:105.4%;ascent-override:93%;descent-override:35.1%;line-gap-override:0%}
+:root{--bg:#170a0f;--cream:#f4ebdd;--soft:#d9ccba;--gold:#e9c46a;--emerald:#0a6b4b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:460px;margin:0 auto;padding:18px 16px 32px;text-align:center}
+/* 6vw e 1.78rem: "Someone is meant for you." cabe numa linha com folga na Cinzel e nas reservas, senão a linha quebra só depois que a fonte chega e a página pula */
+h1{margin:0 0 8px;font:600 clamp(1.35rem,6vw,1.78rem)/1.22 Cinzel,"Cinzel FB","Cinzel FB2","Cinzel FB3",Georgia,serif;letter-spacing:.01em;text-wrap:balance}
+h1 span{display:block;color:var(--gold)}
+.sub{margin:0 auto 14px;max-width:34ch;font-size:.95rem;line-height:1.4;color:var(--soft);text-wrap:balance}
+.stage{position:relative;display:grid;place-items:center;margin:0 -16px 14px}
+.stage::before{content:"";position:absolute;inset:-5% 0;background:radial-gradient(ellipse closest-side,rgba(233,196,106,.24),rgba(176,82,42,.12) 60%,transparent 100%);pointer-events:none}
+.player{position:relative;width:min(420px,100%,calc(54vh*9/16));width:min(420px,100%,calc(54svh*9/16));aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0d0508;border:1px solid rgba(233,196,106,.45)}
+.player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;margin:0;padding:0;border:0;background:rgba(13,5,8,.18);cursor:pointer}
+.play[hidden]{display:none}
+.play span{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:rgba(23,10,15,.72);border:2px solid var(--gold)}
+.play svg{width:30px;height:30px;margin-left:5px;fill:var(--cream)}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px 18px;border-radius:12px;background:var(--emerald);color:var(--cream);font-weight:700;font-size:1.08rem;line-height:1.25;text-decoration:none;border:1px solid rgba(233,196,106,.55);box-shadow:0 6px 22px rgba(10,107,75,.35)}
+.note{margin:8px 0 0;font-size:.8rem;color:var(--soft)}
+.cta-wait .cta-block{visibility:hidden}
+.gets{list-style:none;margin:24px auto;padding:0;max-width:36ch;text-align:left}
+.gets li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid rgba(233,196,106,.16)}
+.gets li:last-child{border-bottom:0}
+.gets li::before{content:"";position:absolute;left:4px;top:.95em;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid rgba(233,196,106,.2);font-size:.78rem;line-height:1.5;color:var(--soft)}
+footer p{margin:0 0 8px}
+footer nav{margin-top:14px}
+footer a{display:inline-block;padding:10px 8px;color:var(--cream)}
+@media (min-width:700px){.wrap{padding-top:32px}.player{width:min(420px,100%,calc(62vh*9/16))}}
+</style>
+<script src="config.js"></script>
+<script>
+(function(C,d){var r=d.documentElement;
+if(C.CTA_DELAY_SECONDS>0)r.className+=" cta-wait";
+/* o poster vem do config.js: baixa já, sem esperar o vídeo */
+if(!String(C.VIDEO_EMBED||"").trim()&&C.VIDEO_POSTER){var l=d.createElement("link");l.rel="preload";l.as="image";l.href=C.VIDEO_POSTER;l.setAttribute("fetchpriority","high");d.head.appendChild(l)}
+/* rede de segurança: se o main.js não rodar até o fim, no load os botões aparecem com o hoplink puro e o vídeo ganha os controles nativos */
+addEventListener("load",function(){if(window.NANA_READY)return;r.classList.remove("cta-wait");var h=String(C.HOPLINK||"").trim(),i,a=d.querySelectorAll("a[data-cta]"),v=d.getElementById("vsl"),p=d.getElementById("play");if(/^https?:\/\/\S+$/i.test(h))for(i=0;i<a.length;i++)a[i].href=h;if(v&&p){p.hidden=true;v.controls=true}})
+})(window.NANA_CONFIG||{},document);
+</script>
+<link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+<body>
+<main class="wrap">
+  <!-- TODO (regua): "Someone is meant for you" afirma. Rascunho mantido como veio no pedido. -->
+  <h1>Someone is meant for you. <span>See his face.</span></h1>
+  <p class="sub">Watch this short message from Nana Mirella before you go any further.</p>
+
+  <div class="stage">
+    <div class="player" id="player">
+      <video id="vsl" preload="metadata" playsinline></video>
+      <button class="play" id="play" type="button" aria-label="Play the video with sound">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span>
+      </button>
+    </div>
+    <!-- vídeo, poster e legenda vêm do config.js (com player externo, o main.js troca o player inteiro) -->
+    <script>(function(C,d,v){if(!v||String(C.VIDEO_EMBED||"").trim())return;if(C.VIDEO_POSTER)v.poster=C.VIDEO_POSTER;if(C.VIDEO_CAPTIONS){var t=d.createElement("track");t.id="vsl-captions";t.kind="captions";t.srclang="en";t.label="English";t.default=true;t.src=C.VIDEO_CAPTIONS;v.appendChild(t)}if(C.VIDEO_SRC)v.src=C.VIDEO_SRC})(window.NANA_CONFIG||{},document,document.getElementById("vsl"))</script>
+  </div>
+
+  <div class="cta-block">
+    <a class="cta" data-cta="top" href="#" rel="noopener sponsored">Show Me My Soulmate's Face</a>
+    <!-- o produtor exige o aviso de afiliado visível, "not buried in the footer": por isso ele aparece aqui também -->
+    <p class="note">Affiliate link. We may earn a commission at no extra cost to you. You'll continue on the seller's official page.</p>
+  </div>
+
+  <ul class="gets">
+    <!-- TODO: no pedido era "A hand-drawn sketch of your soulmate, made for you".
+         Trocado porque os termos do produtor dizem que o desenho é gerado por IA
+         e as regras de afiliado proíbem dizer que é feito à mão. -->
+    <li>A personalized digital sketch of your soulmate, made for you</li>
+    <!-- era "about who he is": afirmava que ele existe. "might be" segue o roteiro e a regra de não prometer -->
+    <li>A personal reading about who he might be</li>
+    <li>Delivered to your email</li>
+  </ul>
+
+  <div class="cta-block">
+    <a class="cta" data-cta="bottom" href="#" rel="noopener sponsored">Show Me My Soulmate's Face</a>
+    <p class="note">Affiliate link. You'll continue on the seller's official page.</p>
+  </div>
+
+  <footer id="disclosures">
+    <p>Nana Mirella is an AI-generated character.</p>
+    <p>This page contains affiliate links. If you purchase through them, we may earn a commission at no extra cost to you.</p>
+    <p>For entertainment purposes only. Results are not guaranteed.</p>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </footer>
+</main>
+<p class="draft-bar" id="draft-bar" hidden>Draft: HOPLINK is not set in config.js, so the buttons do not go anywhere yet.</p>
+<script src="main.js" defer></script>
+</body>
+</html>
