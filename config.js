@@ -37,7 +37,9 @@ window.NANA_CONFIG = {
   // Parâmetros da página que seguem junto para o destino quando a pessoa clica.
   // Os que o hoplink já tiver não são alterados.
   // O produtor pede aff_sub1 em vez de tid para rastreamento, por isso os dois estão na lista.
-  PASS_PARAMS: ["utm_source", "utm_campaign", "utm_content", "tid", "aff_sub1"],
+  // fbclid segue com o nome original: a integração Meta do ClickBank (API de Conversões)
+  // só liga a venda ao clique do anúncio se receber "fbclid" no hoplink.
+  PASS_PARAMS: ["utm_source", "utm_campaign", "utm_content", "tid", "aff_sub1", "fbclid"],
 
   // Tradução para os nomes de rastreamento do ClickBank: "nome na página": "nome no destino".
   // traffic_source e traffic_type foram confirmados no link gerado pelo painel.
