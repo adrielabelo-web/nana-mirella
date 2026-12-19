@@ -29,10 +29,10 @@ window.NANA_CONFIG = {
   CTA_DELAY_SECONDS: 0,
 
   // Só números. Vazio = nenhum pixel é carregado.
-  // Pixel da página da Nana, recebido em 18/12/2026. Eventos: PageView ao abrir,
-  // VSL25, VSL50 e VSL75 no vídeo, e InitiateCheckout no clique de um dos botões
-  // (uma vez por sessão; na prática é a saída para a página do produtor, não um checkout).
-  META_PIXEL_ID: "1909643426830781",
+  // Pixel da página da Nana, trocado em 19/12/2026 (o anterior era 1909643426830781).
+  // Eventos: PageView ao abrir, VSL25, VSL50 e VSL75 no vídeo, e InitiateCheckout no clique
+  // de um dos botões (uma vez por sessão; na prática é a saída para a página do produtor, não um checkout).
+  META_PIXEL_ID: "1674963440786472",
 
   // Parâmetros da página que seguem junto para o destino quando a pessoa clica.
   // Os que o hoplink já tiver não são alterados.
