@@ -43,30 +43,10 @@
       if (bar) bar.hidden = false;
     }
 
-    /* 2. Pixel da Meta: só existe se houver id no config */
-    var pixelId = String(C.META_PIXEL_ID || "").trim();
-    var pixelOn = /^\d+$/.test(pixelId);
-    var pixelAsked = false;
-    function fb() { if (pixelOn && window.fbq) window.fbq.apply(null, arguments); }
-    function loadPixel() {
-      if (pixelAsked) return;
-      pixelAsked = true;
-      var s = doc.createElement("script");
-      s.async = true;
-      s.src = "https://connect.facebook.net/en_US/fbevents.js";
-      doc.head.appendChild(s);
-    }
-
-    if (pixelOn) {
-      var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-      if (!window._fbq) window._fbq = n;
-      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
-      fb("init", pixelId);
-      fb("track", "PageView");
-      // o script da Meta só baixa depois do load, para não atrasar a primeira tela
-      if (doc.readyState === "complete") loadPixel();
-      else window.addEventListener("load", loadPixel);
-    }
+    /* 2. Pixel da Meta: o index.html já criou o fbq, mandou o PageView e pediu o script no head.
+          Aqui só entram os eventos do vídeo e do clique. */
+    var pixelOn = /^\d+$/.test(String(C.META_PIXEL_ID || "").trim()) && typeof window.fbq === "function";
+    function fb() { if (pixelOn) window.fbq.apply(null, arguments); }
 
     // InitiateCheckout no clique do botão: mede quem saiu para a página do produtor.
     // Uma vez por sessão, para voltar à página e clicar de novo não inflar o número.
@@ -96,7 +76,6 @@
         var plain = ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey;
         if (sent && plain) {
           ev.preventDefault();
-          loadPixel();
           var gone = false;
           afterPixel(function () { if (gone) return; gone = true; location.href = a.href; });
         }

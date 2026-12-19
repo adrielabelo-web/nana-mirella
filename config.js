@@ -9,14 +9,17 @@ window.NANA_CONFIG = {
   // e aparece uma faixa de aviso no pé da página.
   HOPLINK: "https://c72058dc36k9mmfrjjqm28bxd8.hop.clickbank.net/",
 
-  // TODO: trocar pelo vídeo de verdade (vertical 9:16, mp4 H.264 com AAC).
+  // VSL final recebida em 19/12/2026 (Nana_Mirella_VSL.mp4, 2min33). Comprimida para 720x1280,
+  // H.264 com AAC, perto de 1,1 Mbps e "faststart" (começa a tocar antes de baixar tudo): 21 MB.
+  // Com muito tráfego, hospede o vídeo fora do GitHub (Bunny, Cloudflare R2) e ponha o endereço aqui.
   VIDEO_SRC: "assets/vsl.mp4",
 
-  // TODO: trocar pelo poster de verdade (9:16, jpg, perto de 720x1280).
+  // Quadro de 2min20 da VSL (ela sorrindo, sem legenda na imagem), 720x1280, 42 KB.
   VIDEO_POSTER: "assets/poster.jpg",
 
-  // TODO: legenda em inglês no formato .vtt. Deixe "" para não carregar legenda.
-  VIDEO_CAPTIONS: "assets/captions.vtt",
+  // A VSL já tem a legenda gravada na imagem: uma legenda .vtt por cima ficaria duplicada.
+  // Para usar legenda separada num vídeo sem legenda, ponha o endereço do .vtt aqui.
+  VIDEO_CAPTIONS: "",
 
   // Se preencher, o player externo entra no lugar do vídeo local.
   // Aceita o endereço do iframe (https://...) ou o código de embed inteiro.

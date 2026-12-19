@@ -14,6 +14,9 @@
 <meta property="og:url" content="https://nanamirella.com/">
 <meta property="og:image" content="https://nanamirella.com/assets/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<!-- conexão com a Meta aberta já, enquanto o config.js chega: o PageView sai mais cedo (connect rate) -->
+<link rel="preconnect" href="https://connect.facebook.net">
+<link rel="preconnect" href="https://www.facebook.com">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -58,6 +61,8 @@ footer a{display:inline-block;padding:10px 8px;color:var(--cream)}
 if(C.CTA_DELAY_SECONDS>0)r.className+=" cta-wait";
 /* o poster vem do config.js: baixa já, sem esperar o vídeo */
 if(!String(C.VIDEO_EMBED||"").trim()&&C.VIDEO_POSTER){var l=d.createElement("link");l.rel="preload";l.as="image";l.href=C.VIDEO_POSTER;l.setAttribute("fetchpriority","high");d.head.appendChild(l)}
+/* pixel da Meta: o script baixa já, sem esperar o load, para o PageView sair o quanto antes (connect rate). O main.js só usa o fbq criado aqui */
+var px=String(C.META_PIXEL_ID||"").trim();if(/^\d+$/.test(px)&&!window.fbq){var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];var s=d.createElement("script");s.async=!0;s.src="https://connect.facebook.net/en_US/fbevents.js";d.head.appendChild(s);n("init",px);n("track","PageView")}
 /* rede de segurança: se o main.js não rodar até o fim, no load os botões aparecem com o hoplink puro e o vídeo ganha os controles nativos */
 addEventListener("load",function(){if(window.NANA_READY)return;r.classList.remove("cta-wait");var h=String(C.HOPLINK||"").trim(),i,a=d.querySelectorAll("a[data-cta]"),v=d.getElementById("vsl"),p=d.getElementById("play");if(/^https?:\/\/\S+$/i.test(h))for(i=0;i<a.length;i++)a[i].href=h;if(v&&p){p.hidden=true;v.controls=true}})
 })(window.NANA_CONFIG||{},document);
@@ -73,7 +78,7 @@ addEventListener("load",function(){if(window.NANA_READY)return;r.classList.remov
 
   <div class="stage">
     <div class="player" id="player">
-      <video id="vsl" preload="metadata" playsinline></video>
+      <video id="vsl" preload="none" playsinline></video>
       <button class="play" id="play" type="button" aria-label="Play the video with sound">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span>
       </button>
